@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: ClipMind
+  profiles:
+    default: demo
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 7MB
+server:
+  port: 8080
+  error:
+    include-message: never
+clipmind:
+  ai:
+    mode: mock
+    base-url: https://api.siliconflow.cn/v1
+    api-key: ${AI_API_KEY:}
+    chat-model: Qwen/Qwen2.5-7B-Instruct
+    embedding-model: BAAI/bge-m3
+    rerank-model: BAAI/bge-reranker-v2-m3
+    asr-model: FunAudioLLM/SenseVoiceSmall
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:clipmind}
+    secret-key: ${MINIO_SECRET_KEY:clipmind-dev-secret}
+    bucket: clipmind
+  milvus:
+    endpoint: ${MILVUS_ENDPOINT:http://localhost:19530}
+    dimension: 1024
+    token: ${MILVUS_TOKEN:}
+logging:
+  level:
+    com.clipmind: INFO
