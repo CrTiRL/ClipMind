@@ -439,6 +439,7 @@ h1 span {
 .chat-card {
   display: flex;
   flex-direction: column;
+  align-self: start;
 }
 .chat-heading {
   height: 59px;
@@ -471,7 +472,6 @@ h1 span {
 .chat-messages {
   flex: 1;
   min-height: 310px;
-  max-height: 650px;
   overflow: auto;
   padding: 0 22px;
 }
@@ -541,7 +541,6 @@ h1 span {
 }
 .result-content {
   padding: 25px;
-  max-height: 650px;
   overflow: auto;
 }
 .result-label {

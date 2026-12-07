@@ -67,6 +67,10 @@ class OfflineApplicationTest {
     mvc.perform(get("/api/tasks/" + task + "/result"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.summary.chapters").isArray())
+        .andExpect(jsonPath("$.summary.chapters.length()").value(5))
+        .andExpect(jsonPath("$.summary.keyPoints.length()").value(6))
+        .andExpect(jsonPath("$.segments.length()").value(8))
+        .andExpect(jsonPath("$.segments[7].end").value(120.0))
         .andExpect(jsonPath("$.segments").isArray());
     var stream =
         mvc.perform(

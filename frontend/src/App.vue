@@ -248,12 +248,12 @@ onUnmounted(() => {
               :class="{ selected: tab === 'summary' }"
               @click="tab = 'summary'"
             >
-              ✦ 智能总结</button
+              ✦ 结构化总结</button
             ><button
               :class="{ selected: tab === 'transcript' }"
               @click="tab = 'transcript'"
             >
-              ☷ 逐字稿</button
+              ☷ 转写逐字稿</button
             ><span v-if="result" class="generated">AI 已整理</span>
           </div>
           <div v-if="!result" class="empty-state">
@@ -279,7 +279,7 @@ onUnmounted(() => {
           <div v-else-if="tab === 'summary'" class="result-content">
             <div class="result-label">内容概览</div>
             <h2>{{ result.summary.title }}</h2>
-            <h3>关键观点</h3>
+            <h3>核心要点</h3>
             <ul class="key-points">
               <li v-for="point in result.summary.keyPoints" :key="point">
                 {{ point }}
